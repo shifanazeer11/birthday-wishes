@@ -1,0 +1,128 @@
+ :root {
+      --primary: #ff4757;
+      --bg-color: #fce4ec;
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      font-family: var(--font);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Card Styling */
+    .birthday-card {
+      background: var(--card-bg);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      max-width: 450px;
+      width: 90%;
+      z-index: 10;
+      transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+    }
+
+    h1 {
+      color: var(--primary);
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #555;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    /* Button Transition */
+    .celebrate-btn {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s, background-color 0.3s;
+    }
+
+    .celebrate-btn:hover {
+      background-color: #e84118;
+      transform: scale(1.05);
+    }
+
+    /* Animation Classes */
+    .animate-hidden {
+      opacity: 0;
+      transform: translateY(50px) scale(0.9);
+    }
+
+    /* Floating Balloons */
+    .balloon {
+      width: 40px;
+      height: 50px;
+      background-color: #ff6b81;
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      position: absolute;
+      bottom: -100px;
+      animation: floatUp 6s infinite ease-in-out;
+    }
+
+    .balloon::after {
+      content: "";
+      width: 2px;
+      height: 30px;
+      background-color: #888;
+      position: absolute;
+      bottom: -30px;
+      left: 19px;
+    }
+
+    @keyframes floatUp {
+      0% {
+        bottom: -100px;
+        transform: translateY(0) scale(1);
+      }
+      50% {
+        transform: translateX(20px);
+      }
+      100% {
+        bottom: 105vh;
+        transform: translateY(-20px) scale(0.9);
+      }
+    }
+    .memory-gallery {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.memory-box img {
+  width: 150px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: transform 0.4s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.memory-box img:hover {
+  transform: scale(1.08);
+}
